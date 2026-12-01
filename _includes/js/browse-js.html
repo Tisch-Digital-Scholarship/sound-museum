@@ -11,6 +11,7 @@ function makeCard(obj) {
     // find images
     var imgSrc, thumbSrc;
     // add images or thumb for objects based on format
+    console.log("CARD IMAGE CHECK:", obj.title, obj.format, obj.cardimage);
     if(obj.youtubeid) {
       imgSrc = 'https://img.youtube.com/vi/' + obj.youtubeid + '/hqdefault.jpg';
     } else if (obj.format.includes("image")) {
