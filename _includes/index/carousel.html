@@ -64,7 +64,6 @@
         {% else %}
         var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image") || (item.format.includes("compound") && item.cardimage)) && !item.parentid && item.title);
         {% endif %}
-console.log("Carousel image:", carouselItems[i]["title"], carouselItems[i]["cardimage"], itemImg);
         
         /* shuffle items */
         carouselItems.sort(function() { return 0.5 - Math.random() });
@@ -89,6 +88,7 @@ console.log("Carousel image:", carouselItems[i]["title"], carouselItems[i]["card
             } else {
                 itemImg = "{{ '/objects/' | relative_url }}" + carouselItems[i]["filename"];
             }
+            console.log("Carousel image:", carouselItems[i]["title"], carouselItems[i]["cardimage"], itemImg);
             // calculate item link
             itemLink = carouselItems[i]["parentid"] ? "{{ '/item.html' | relative_url | append: '?id=' }}" + carouselItems[i]["parentid"] + "#" + carouselItems[i]["objectid"] : "{{ '/item.html' | relative_url | append: '?id=' }}" + carouselItems[i]["objectid"];
             // create indicator 
