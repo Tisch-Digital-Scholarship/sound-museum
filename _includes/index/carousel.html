@@ -64,6 +64,7 @@
         {% else %}
         var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image") || (item.format.includes("compound") && item.cardimage)) && !item.parentid && item.title);
         {% endif %}
+console.log("Carousel image:", carouselItems[i]["title"], carouselItems[i]["cardimage"], itemImg);
         
         /* shuffle items */
         carouselItems.sort(function() { return 0.5 - Math.random() });
