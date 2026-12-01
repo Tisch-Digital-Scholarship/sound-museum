@@ -9,7 +9,7 @@ credits: true
 ---
 include feature/jumbotron.html objectid="/assets/img/leaves.jpg"
 
-include feature/audio.html objectid="mus002" width="50"
+include feature/audio.html objectid="/objects/mus002.mp3" width="50"
 
 Over the second half of this semester, we are going to build a "museum" of sound, a collection of audio pieces.
 
