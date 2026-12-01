@@ -7,9 +7,9 @@ credits: true
 # Edit the markdown on in this file to describe your collection
 # Look in _includes/feature for options to easily add features to the page
 ---
-include feature/jumbotron.html objectid="/assets/img/leaves.jpg"
+{% include feature/jumbotron.html objectid="/assets/img/leaves.jpg" %}
 
-include feature/audio.html objectid="/objects/mus002.mp3" width="50"
+{% include feature/audio.html objectid="/objects/mus002.mp3" width="50" %}
 
 Over the second half of this semester, we are going to build a "museum" of sound, a collection of audio pieces.
 
