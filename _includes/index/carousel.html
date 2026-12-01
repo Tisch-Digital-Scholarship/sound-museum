@@ -58,11 +58,11 @@
 <script>
     // set up feature function variable 
     var {{ functionName }} = function(cb_items) { 
-        // filter to items with format image or youtubeid
+        // fixed to reflect current image location
         {% if site.data.theme.carousel-child-objects == true %}
-        var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image")) && item.title);
+        var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image") || (item.format.includes("compound") && item.cardimage)) && item.title);
         {% else %}
-        var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image")) && !item.parentid);
+        var carouselItems = cb_items.filter(item => (item.youtubeid || item.format.includes("image") || (item.format.includes("compound") && item.cardimage)) && !item.parentid && item.title);
         {% endif %}
         
         /* shuffle items */
