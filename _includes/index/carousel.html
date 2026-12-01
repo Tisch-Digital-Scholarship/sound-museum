@@ -81,14 +81,16 @@
         // add items to carousel 
         for (i=0; i < carousel_size; i++) {
             // calculate item image location
-            if(carouselItems[i]["youtubeid"]) {
-                itemImg = "https://img.youtube.com/vi/" + carouselItems[i]["youtubeid"] + "/hqdefault.jpg";
-            } else if (carouselItems[i]["filename"].includes("/")) {
-                itemImg = carouselItems[i]["filename"];
-            } else {
-                itemImg = "{{ '/objects/' | relative_url }}" + carouselItems[i]["filename"];
-            }
-            console.log("Carousel image:", carouselItems[i]["title"], carouselItems[i]["cardimage"], itemImg);
+        if (carouselItems[i]["format"].includes("compound") && carouselItems[i]["cardimage"]) {
+            itemImg = "{{ '/objects/' | relative_url }}" + carouselItems[i]["cardimage"];
+        } else if (carouselItems[i]["youtubeid"]) {
+            itemImg = "https://img.youtube.com/vi/" + carouselItems[i]["youtubeid"] + "/hqdefault.jpg";
+        } else if (carouselItems[i]["filename"] && carouselItems[i]["filename"].includes("/")) {
+            itemImg = carouselItems[i]["filename"];
+        } else {
+            itemImg = "{{ '/objects/' | relative_url }}" + carouselItems[i]["filename"];
+        }
+            
             // calculate item link
             itemLink = carouselItems[i]["parentid"] ? "{{ '/item.html' | relative_url | append: '?id=' }}" + carouselItems[i]["parentid"] + "#" + carouselItems[i]["objectid"] : "{{ '/item.html' | relative_url | append: '?id=' }}" + carouselItems[i]["objectid"];
             // create indicator 
