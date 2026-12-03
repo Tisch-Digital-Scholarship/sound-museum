@@ -32,6 +32,15 @@
         </div>{% endunless %}
     </div>
 </div>
+            {% if site.tagline %}<p class="mb-0">{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% if site.data.theme.featured-image-credit %}
+        <div id="featured-image-credit" class="position-absolute bottom-0 start-0 px-2 small text-white bg-dark bg-opacity-75">
+            {{ site.data.theme.featured-image-credit }}
+        </div>
+        {% endif %}
+        {% unless site.data.theme.featured-image contains '/' %}
+        <div id="featured-image-link" class="position-absolute bottom-0 end-0 px-2 bg-dark bg-opacity-75">
 {% unless site.data.theme.featured-image contains '/' %}
 <script> 
 // set up featured image
@@ -49,6 +58,7 @@ var featuredImageInt = function (cb_items) {
         var featuredUrl = featuredItem.parentid ?  "{{ '/item.html' | relative_url | append: '?id=' }}" + featuredItem.parentid + "#" + featuredItem.objectid : "{{ '/item.html' | relative_url | append: '?id=' }}" + featuredItem.objectid;
         document.getElementById("home-banner").style.backgroundImage = bgUrl;
         document.getElementById("featured-image-link").innerHTML = `<a class="text-white fs-6" href="${featuredUrl}">Featured Image</a>`;
+        featured-image-credit: "Artwork by Junior Diaz"
     }
 }
 // add feature function to includeFunctions array
